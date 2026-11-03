@@ -9,7 +9,7 @@ session_start();
 $usuario = $_SESSION['susuario'];
 $pass = $_SESSION['spass'];
 $nombre = $_SESSION['snombre'];
-$trans = $_REQUEST['trans'];
+//$trans = $_SESSION['trans'];
 include_once('__routes.php');
 include_once($_SERVER['DOCUMENT_ROOT'] . "/classes/cUtiles.php");
 $u = new cUtiles;

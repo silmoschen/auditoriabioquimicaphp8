@@ -364,22 +364,22 @@ class cAuditoria {
         $hasta = $this->utiles->getFechaAAAAMMDD($xhasta);
 
         if ($xtipo_consulta == 1) {
-            $query = "SELECT nroauditoria, codos, nrodoc, fecha, efector, idprof, iddiag, diferida, auditor, token FROM cab_auditoria WHERE codos = '$codos' AND efector = '$idprof' AND fecha >= '$desde' AND fecha <= '$hasta' AND diferida = 'S' AND anulada <> 'S' ORDER BY fecha, efector LIMIT $RegistrosAEmpezar, $RegistrosAMostrar";
+            $query = "SELECT nroauditoria, codos, nrodoc, fecha, efector, idprof, iddiag, diferida, auditor, token, anulada FROM cab_auditoria WHERE codos = '$codos' AND efector = '$idprof' AND fecha >= '$desde' AND fecha <= '$hasta' AND diferida = 'S' AND anulada <> 'S' ORDER BY fecha, efector LIMIT $RegistrosAEmpezar, $RegistrosAMostrar";
         }
         if ($xtipo_consulta == 2) {
-            $query = "SELECT nroauditoria, codos, nrodoc, fecha, efector, idprof, iddiag, diferida, auditor, token FROM cab_auditoria WHERE codos = '$codos' AND efector = '$idprof' AND fecha >= '$desde' AND fecha <= '$hasta' AND diferida = 'N' AND anulada <> 'S' ORDER BY fecha, efector  LIMIT $RegistrosAEmpezar, $RegistrosAMostrar";
+            $query = "SELECT nroauditoria, codos, nrodoc, fecha, efector, idprof, iddiag, diferida, auditor, token, anulada FROM cab_auditoria WHERE codos = '$codos' AND efector = '$idprof' AND fecha >= '$desde' AND fecha <= '$hasta' AND diferida = 'N' AND anulada <> 'S' ORDER BY fecha, efector  LIMIT $RegistrosAEmpezar, $RegistrosAMostrar";
         }
         if ($xtipo_consulta == 3) {
-            $query = "SELECT nroauditoria, codos, nrodoc, fecha, efector, idprof, iddiag, diferida, auditada, auditor, token FROM cab_auditoria WHERE codos = '$codos' AND efector = '$idprof' AND fecha >= '$desde' AND fecha <= '$hasta' AND anulada <> 'S' ORDER BY nroauditoria  LIMIT $RegistrosAEmpezar, $RegistrosAMostrar";
+            $query = "SELECT nroauditoria, codos, nrodoc, fecha, efector, idprof, iddiag, diferida, auditada, auditor, token, anulada FROM cab_auditoria WHERE codos = '$codos' AND efector = '$idprof' AND fecha >= '$desde' AND fecha <= '$hasta' AND anulada <> 'S' ORDER BY nroauditoria  LIMIT $RegistrosAEmpezar, $RegistrosAMostrar";
         }
         if ($xtipo_consulta == 4) {
-            $query = "SELECT nroauditoria, codos, nrodoc, fecha, efector, idprof, iddiag, diferida, auditada, anulada, auditor, token FROM cab_auditoria WHERE codos = '$codos' AND fecha >= '$desde' AND fecha <= '$hasta' AND anulada <> 'S' ORDER BY fecha LIMIT $RegistrosAEmpezar, $RegistrosAMostrar";
+            $query = "SELECT nroauditoria, codos, nrodoc, fecha, efector, idprof, iddiag, diferida, auditada, anulada, auditor, token, anulada FROM cab_auditoria WHERE codos = '$codos' AND fecha >= '$desde' AND fecha <= '$hasta' AND anulada <> 'S' ORDER BY fecha LIMIT $RegistrosAEmpezar, $RegistrosAMostrar";
         }
         if ($xtipo_consulta == 5) {
-            $query = "SELECT nroauditoria, codos, nrodoc, fecha, efector, idprof, iddiag, diferida, anulada, auditada, auditor, token FROM cab_auditoria WHERE codos = '$codos' AND efector = '$idprof' AND fecha >= '$desde' AND fecha <= '$hasta' AND ( (auditada <> 'S' AND auditada <> 'P' OR transaccion <> '') OR (nroautorizacion <> '') ) ORDER BY fecha, efector LIMIT $RegistrosAEmpezar, $RegistrosAMostrar";
+            $query = "SELECT nroauditoria, codos, nrodoc, fecha, efector, idprof, iddiag, diferida, anulada, auditada, auditor, token, anulada FROM cab_auditoria WHERE codos = '$codos' AND efector = '$idprof' AND fecha >= '$desde' AND fecha <= '$hasta' AND ( (auditada <> 'S' AND auditada <> 'P' OR transaccion <> '') OR (nroautorizacion <> '') ) ORDER BY fecha, efector LIMIT $RegistrosAEmpezar, $RegistrosAMostrar";
         }
         if ($xtipo_consulta == 6) {
-            $query = "SELECT nroauditoria, codos, nrodoc, fecha, efector, idprof, iddiag, diferida, auditada, auditor, token FROM cab_auditoria WHERE codos = '$codos' AND efector = '$idprof' AND fecha >= '$desde' AND fecha <= '$hasta' AND anulada <> 'S' AND diferida = 'S' ORDER BY fecha, efector  LIMIT $RegistrosAEmpezar, $RegistrosAMostrar";
+            $query = "SELECT nroauditoria, codos, nrodoc, fecha, efector, idprof, iddiag, diferida, auditada, auditor, token, anulada FROM cab_auditoria WHERE codos = '$codos' AND efector = '$idprof' AND fecha >= '$desde' AND fecha <= '$hasta' AND anulada <> 'S' AND diferida = 'S' ORDER BY fecha, efector  LIMIT $RegistrosAEmpezar, $RegistrosAMostrar";
         }
         if ($xtipo_consulta == 7) {
             $query = "SELECT nroauditoria, codos, nrodoc, fecha, efector, idprof, iddiag, diferida, auditada, anulada, auditor, token FROM cab_auditoria WHERE codos = '$codos' AND fecha >= '$desde' AND fecha <= '$hasta' ORDER BY fecha LIMIT $RegistrosAEmpezar, $RegistrosAMostrar";
@@ -543,8 +543,8 @@ class cAuditoria {
         $hasta = $this->utiles->getFechaAAAAMMDD($xhasta);
 
         //$query = "SELECT nroauditoria, codos, nrodoc, fecha, efector, idprof, iddiag, diferida FROM cab_auditoria WHERE codos = '$codos' AND nrodoc = '$nrodoc' AND efector = '$efector' AND anulada <> 'S' AND nroauditoria > '0000000000000000000' ORDER BY fecha DESC LIMIT $RegistrosAEmpezar, $RegistrosAMostrar";
-        $query = "SELECT nroauditoria, codos, nrodoc, fecha, efector, idprof, iddiag, diferida, anulada FROM cab_auditoria WHERE codos = '$codos' AND nrodoc = '$nrodoc' AND efector = '$efector' AND fecha between '$desde' and '$hasta' AND nroauditoria > '0000000000000000000' ORDER BY fecha DESC LIMIT $RegistrosAEmpezar, $RegistrosAMostrar";
-        if ($nrodoc == '') $query = "SELECT nroauditoria, codos, nrodoc, fecha, efector, idprof, iddiag, diferida, anulada FROM cab_auditoria WHERE codos = '$codos' AND efector = '$efector' AND fecha between '$desde' and '$hasta' AND nroauditoria > '0000000000000000000' ORDER BY fecha DESC LIMIT $RegistrosAEmpezar, $RegistrosAMostrar";
+        $query = "SELECT nroauditoria, codos, nrodoc, fecha, efector, idprof, iddiag, diferida, anulada, token FROM cab_auditoria WHERE codos = '$codos' AND nrodoc = '$nrodoc' AND efector = '$efector' AND fecha between '$desde' and '$hasta' AND nroauditoria > '0000000000000000000' ORDER BY fecha DESC LIMIT $RegistrosAEmpezar, $RegistrosAMostrar";
+        if ($nrodoc == '') $query = "SELECT nroauditoria, codos, nrodoc, fecha, efector, idprof, iddiag, diferida, anulada, token FROM cab_auditoria WHERE codos = '$codos' AND efector = '$efector' AND fecha between '$desde' and '$hasta' AND nroauditoria > '0000000000000000000' ORDER BY fecha DESC LIMIT $RegistrosAEmpezar, $RegistrosAMostrar";
         //echo $query;
         $this->res = mysqli_query($GLOBALS['con'], $query);
         return $this->res;
