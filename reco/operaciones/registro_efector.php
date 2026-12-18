@@ -21,17 +21,17 @@ $nivel2           = $_REQUEST['nivel2'];
 
 $l = true;
 
-if (strlen(trim($_REQUEST[codigo])) != 6) {
+if (strlen(trim($codigo)) != 6) {
     echo 'Error en el Código de Efector ';
     $l = false;
 }
 
-if (strlen(trim($_REQUEST[nombre])) < 1) {
+if (strlen(trim($nombre)) < 1) {
     echo ' Error en el Nombre del Efector ';
     $l = false;
 }
 
-if (strlen(trim($_REQUEST[codigo])) == 6 and strlen(trim($_REQUEST[nombre])) > 0 and $l) {
+if (strlen(trim($codigo)) == 6 and strlen(trim($nombre)) > 0 and $l) {
   //creamos el objeto $objempleados
   //y usamos su m�todo crear
   sleep(2);

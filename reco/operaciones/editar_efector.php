@@ -3,8 +3,9 @@ include_once('__routes.php');
 include_once($_SERVER['DOCUMENT_ROOT'] . "/classes/cEfector.php");
 include_once($_SERVER['DOCUMENT_ROOT'] . "/classes/cEspecialidades.php");
 include_once($_SERVER['DOCUMENT_ROOT'] . '/classes/cTipoPrestadores.php');
+
 //variables POST
-$codigo = $_REQUEST['codigo'];
+if (isset($_REQUEST['codigo'])) $codigo = $_REQUEST['codigo'];
 $modo = $_REQUEST['modo'];
 
 if ($modo == 1) {
@@ -25,6 +26,7 @@ if ($modo == 1) {
     $mparametro2 = '';
     $mparametro3 = '';
     $nivel2 = '0';
+    $estado = '';
 }
 if ($modo == 2) {
     $obj = new cEfector();
